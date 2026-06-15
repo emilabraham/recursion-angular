@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { NodeComponent } from './node/node.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [NodeComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('recursion');
+  myNode: TreeNode = {
+    data: 'Hello World',
+    children: [
+      { data: 'Nested1', children: [
+        { data: 'NextLevel', children: [] }
+      ]
+      },
+      { data: 'Nested2', children: [] }
+    ]
+  }
 }

@@ -1,0 +1,6 @@
+<p>{{ node().data }}</p>
+<div class="indented">
+@for (child of node().children; track child.data) {
+  <app-node [node]="child"></app-node>
+}
+</div>
